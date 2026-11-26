@@ -5,7 +5,7 @@ mito: "La tredicesima l'ha inventata Mussolini"
 fatto: "Nel 1937 un contratto collettivo la impose solo agli impiegati dell'industria, escludendo gli operai. Agli operai arrivò nel 1946, dopo la caduta del regime."
 categoria: "Previdenza e welfare"
 verdetto: "parzialmente vero"
-date: 2026-01-01
+date: 2026-08-24
 weight: -10
 ---
 

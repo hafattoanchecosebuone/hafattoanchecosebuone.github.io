@@ -5,7 +5,7 @@ mito: "Almeno allora non rubavano"
 fatto: "La corruzione era diffusa, dai ministri ai ras locali. Non se ne poteva scrivere, e dopo il 1945 quasi nessuno restituì nulla."
 categoria: "Propaganda e informazione"
 verdetto: "falso"
-date: 2026-01-01
+date: 2026-08-24
 ---
 
 ## Cosa emerse dopo

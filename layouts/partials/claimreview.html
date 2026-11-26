@@ -8,6 +8,7 @@
 			"url" .Permalink
 			"claimReviewed" .Params.mito
 			"datePublished" (.Date.Format "2006-01-02")
+			"dateModified" (.Lastmod.Format "2006-01-02")
 			"itemReviewed" (dict
 				"@type" "Claim"
 				"name" .Params.mito

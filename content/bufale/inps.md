@@ -5,7 +5,7 @@ mito: "L'INPS l'ha fondata Mussolini"
 fatto: "L'assicurazione obbligatoria è del 1919. Il fascismo la ribattezzò «fascista» nel 1933; il nome INPS nasce nel 1943, dopo la sua caduta."
 categoria: "Previdenza e welfare"
 verdetto: "falso"
-date: 2026-01-01
+date: 2026-08-24
 ---
 
 ## Le date

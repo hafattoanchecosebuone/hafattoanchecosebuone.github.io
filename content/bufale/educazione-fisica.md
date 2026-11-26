@@ -5,7 +5,7 @@ mito: "Mussolini ha introdotto l'educazione fisica nelle scuole"
 fatto: "La ginnastica è obbligatoria a scuola dal 1878, cinque anni prima che Mussolini nascesse. Nel 1923 il regime la tolse alla scuola e la affidò alle sue organizzazioni."
 categoria: "Bufale di pura fantasia"
 verdetto: "falso"
-date: 2026-01-01
+date: 2026-08-24
 ---
 
 ## La scheda breve

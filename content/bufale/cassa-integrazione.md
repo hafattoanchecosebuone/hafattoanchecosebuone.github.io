@@ -5,7 +5,7 @@ mito: "Mussolini ha creato la cassa integrazione"
 fatto: "Una prima forma nacque sotto il regime, entro il 1941. Come istituto di legge la Cassa integrazione guadagni nasce nel novembre 1945, dopo la sua caduta."
 categoria: "Previdenza e welfare"
 verdetto: "parzialmente vero"
-date: 2026-01-01
+date: 2026-08-24
 ---
 
 ## Le date

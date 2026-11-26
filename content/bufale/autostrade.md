@@ -5,7 +5,7 @@ mito: "Le autostrade le ha fatte Mussolini"
 fatto: "L'idea e i primi capitali sono di un ingegnere privato. Ma la concessione del 1922 e la rete di 450 chilometri arrivano sotto il governo Mussolini."
 categoria: "Opere pubbliche"
 verdetto: "parzialmente vero"
-date: 2026-01-01
+date: 2026-08-24
 ---
 
 ## Le date

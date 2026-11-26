@@ -5,7 +5,7 @@ mito: "Mussolini ha dato il voto alle donne"
 fatto: "Nel 1925 lo concesse solo per le elezioni amministrative e a poche categorie di donne. Nel 1926 abolì l'elezione di sindaci e consigli comunali."
 categoria: "Propaganda e informazione"
 verdetto: "omissione"
-date: 2026-01-01
+date: 2026-08-24
 ---
 
 ## Le date

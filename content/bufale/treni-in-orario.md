@@ -5,7 +5,7 @@ mito: "Quando c'era lui i treni arrivavano in orario"
 fatto: "Gli scioperi erano vietati e dei disservizi non si poteva scrivere. La puntualità era un'immagine di propaganda, non un dato misurato."
 categoria: "Propaganda e informazione"
 verdetto: "omissione"
-date: 2026-01-01
+date: 2026-08-24
 weight: -10
 ---
 

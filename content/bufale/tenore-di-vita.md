@@ -5,7 +5,7 @@ mito: "Si stava meglio quando si stava peggio"
 fatto: "I salari reali tornarono al livello del 1928 solo nel 1938. E il divario di reddito con Francia e Regno Unito, nel ventennio, non si ridusse."
 categoria: "Economia"
 verdetto: "falso"
-date: 2026-01-01
+date: 2026-08-24
 ---
 
 ## Il confronto con gli altri paesi

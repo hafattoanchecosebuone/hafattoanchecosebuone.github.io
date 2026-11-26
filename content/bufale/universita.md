@@ -5,7 +5,7 @@ mito: "Mussolini ha portato l'università in Italia"
 fatto: "La data convenzionale di fondazione dell'Università di Bologna è il 1088. Sotto il regime gli iscritti a ingegneria calarono di un terzo."
 categoria: "Bufale di pura fantasia"
 verdetto: "falso"
-date: 2026-01-01
+date: 2026-08-24
 ---
 
 ## La scheda più breve del sito

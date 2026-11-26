@@ -5,7 +5,7 @@ mito: "Le case popolari le ha costruite il fascismo"
 fatto: "La legge è del 1903 e i primi istituti nascono prima del 1922. Il regime ne costruì, ma poche: 13.700 alloggi tra il 1935 e il 1939."
 categoria: "Opere pubbliche"
 verdetto: "falso"
-date: 2026-01-01
+date: 2026-08-24
 ---
 
 ## La data

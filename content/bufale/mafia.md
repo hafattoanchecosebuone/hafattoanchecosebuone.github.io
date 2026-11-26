@@ -5,7 +5,7 @@ mito: "Mussolini sconfisse la mafia"
 fatto: "Il prefetto Mori colpì duramente la mafia, ma soprattutto la sua manovalanza. Nel 1929 il regime la dichiarò sconfitta e la stampa smise di parlarne."
 categoria: "Crimini e repressione"
 verdetto: "propaganda"
-date: 2026-01-01
+date: 2026-08-24
 ---
 
 ## Le date

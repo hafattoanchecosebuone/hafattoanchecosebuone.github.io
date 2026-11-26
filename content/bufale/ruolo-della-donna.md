@@ -5,7 +5,7 @@ mito: "Il fascismo valorizzava il ruolo della donna"
 fatto: "Nel 1938 le donne furono limitate per legge al 10% dei posti da impiegata. La tutela fu riservata alle madri, non alle donne."
 categoria: "Propaganda e informazione"
 verdetto: "falso"
-date: 2026-01-01
+date: 2026-08-24
 ---
 
 ## Cosa fece il regime per le madri

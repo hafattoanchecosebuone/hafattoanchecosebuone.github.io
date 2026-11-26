@@ -5,7 +5,7 @@ mito: "Le leggi razziali gliele impose Hitler"
 fatto: "Le prime norme razziali fasciste colpirono le colonie, dal 1933. Il Manifesto della razza del 1938, secondo Ciano, lo scrisse quasi tutto Mussolini."
 categoria: "Razzismo e colonie"
 verdetto: "falso"
-date: 2026-01-01
+date: 2026-08-24
 ---
 
 ## La cronologia

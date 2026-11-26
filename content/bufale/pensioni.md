@@ -5,7 +5,7 @@ mito: "Le pensioni ce le ha date Mussolini"
 fatto: "La pensione obbligatoria è del 1919, tre anni prima della marcia su Roma. Il fascismo la riorganizzò e nel 1939 introdusse la reversibilità."
 categoria: "Previdenza e welfare"
 verdetto: "falso"
-date: 2026-01-01
+date: 2026-08-24
 weight: -20
 ---
 

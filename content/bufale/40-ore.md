@@ -5,7 +5,7 @@ mito: "Il fascismo ha inventato la settimana di 40 ore lavorative"
 fatto: "Le 40 ore del 1934-37 riducevano il salario in proporzione e nel 1940 il regime tornò alle 48. Le 40 ore a parità di paga arrivano con i contratti del 1969-73."
 categoria: "Previdenza e welfare"
 verdetto: "parzialmente vero"
-date: 2026-01-01
+date: 2026-08-24
 ---
 
 ## Le date

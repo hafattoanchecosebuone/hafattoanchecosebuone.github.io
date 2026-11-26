@@ -5,7 +5,7 @@ mito: "In fondo era una dittatura all'italiana, senza crimini"
 fatto: "Tribunale speciale e confino per gli oppositori in Italia; deportazioni, gas e massacri nelle colonie e nei Balcani."
 categoria: "Crimini e repressione"
 verdetto: "falso"
-date: 2026-01-01
+date: 2026-08-24
 ---
 
 ## In Italia

@@ -5,7 +5,7 @@ mito: "Ha bonificato le paludi Pontine"
 fatto: "Nell'Agro Pontino il regime fece lavori reali e fondò nuove città. Ma su scala nazionale dichiarò 4 milioni di ettari bonificati, e solo mezzo milione era opera sua e completa."
 categoria: "Opere pubbliche"
 verdetto: "parzialmente vero"
-date: 2026-01-01
+date: 2026-08-24
 ---
 
 ## Prima del 1922
