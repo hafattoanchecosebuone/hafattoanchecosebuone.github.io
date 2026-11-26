@@ -1,0 +1,13 @@
+{{- /*
+  Larghezza in pixel di una stringa in Bodoni Moda corsivo 500, alla dimensione data.
+  Somma le larghezze di avanzamento dei glifi (data/og/bodoni.json, ricavate dal font).
+  Il font non ha tabella kern, e Hugo disegna senza crenatura: la somma è esatta.
+  Uso: partial "og-larghezza.html" (dict "testo" "…" "size" 80)
+*/ -}}
+{{- $font := hugo.Data.og.bodoni -}}
+{{- $scala := div (float .size) $font.upm -}}
+{{- $totale := 0.0 -}}
+{{- range split .testo "" -}}
+  {{- $totale = add $totale (index $font.larghezze . | default (div $font.upm 2)) -}}
+{{- end -}}
+{{- return mul $totale $scala -}}

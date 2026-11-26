@@ -18,6 +18,9 @@ Dominio previsto: hafattoanchecosebuone.it
 - `static/css/style.css` — unico foglio di stile, token CSS in `:root`; contiene anche le `@font-face`
 - `static/fonts/` — font ospitati in locale (niente Google Fonts: privacy e prestazioni)
 - `archetypes/bufale.md` — scheletro per `hugo new`
+- `layouts/partials/og-immagine.html` — genera a build time l'immagine di condivisione di ogni scheda (`/bufale/<slug>/condivisione.jpg`): mito barrato riga per riga, categoria, timbro del verdetto. Le altre pagine usano `static/og-image.jpg`
+- `assets/fonts/*.ttf` — conversioni TTF dei woff2 di `static/fonts`, servono solo a `images.Text` (che non legge i woff2); non vengono pubblicate
+- `data/og/bodoni.json` — larghezze dei glifi di Bodoni Moda corsivo, ricavate dal TTF: servono ad andare a capo e a misurare il tratto rosso. Se cambia il font, va rigenerato
 
 ## Front matter di una scheda
 

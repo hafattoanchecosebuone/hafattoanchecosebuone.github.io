@@ -7,6 +7,7 @@
       {{ with .Params.verdetto }}
       <p><span class="timbro{{ if eq . "parzialmente vero" }} timbro--parziale{{ else if ne . "falso" }} timbro--neutro{{ end }}">{{ . }}</span></p>
       {{ end }}
+      {{ with .Params.fatto }}<p class="scheda__fatto">{{ . }}</p>{{ end }}
       {{ if eq .Section "bufale" }}<p class="scheda__revisione">Ultima revisione: <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod | time.Format ":date_long" }}</time></p>{{ end }}
     </header>
 

@@ -454,6 +454,15 @@ a { color: inherit; }
 .timbro--parziale { color: var(--blu-archivio); }
 .timbro--neutro { color: var(--inchiostro); }
 
+/* Il fatto, in una riga: la risposta prima della spiegazione. */
+.scheda__fatto {
+  max-width: var(--misura);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.5;
+  margin: var(--sp-3) 0 0;
+}
+
 .scheda__revisione {
   font-family: "IBM Plex Mono", ui-monospace, monospace;
   font-size: 0.75rem;

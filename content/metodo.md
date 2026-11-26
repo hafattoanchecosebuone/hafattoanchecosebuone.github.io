@@ -17,6 +17,8 @@ Prendiamo le affermazioni che circolano davvero — quelle sentite a cena, nei c
 
 ## Verdetti
 
+I primi due verdetti dicono quanto c'è di vero in un'affermazione. Gli altri due dicono come trae in inganno: perché ripete un annuncio del regime, o perché racconta solo metà della storia.
+
 - **falso** — l'affermazione non trova riscontro nei fatti
 - **parzialmente vero** — c'è un nucleo reale, ma ridimensionato o mal attribuito
 - **propaganda** — il regime dichiarò un risultato che non aveva raggiunto

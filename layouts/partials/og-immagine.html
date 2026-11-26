@@ -1,0 +1,109 @@
+{{- /*
+  Immagine di condivisione (Open Graph) di una scheda, generata a build time.
+  Il mito in Bodoni corsivo con il tratto rosso su ogni riga, sotto il timbro del verdetto.
+  Restituisce la risorsa immagine (1200×630, JPEG).
+  Font in assets/fonts/: conversioni TTF dei woff2 di static/fonts (SIL Open Font License).
+*/ -}}
+{{- $L := 1200 -}}
+{{- $A := 630 -}}
+{{- $margine := 80 -}}
+{{- $misura := 1030.0 -}}
+
+{{- $bodoni := resources.Get "fonts/bodoni-moda-italic-500-latin.ttf" -}}
+{{- $mono := resources.Get "fonts/ibm-plex-mono-normal-500-latin.ttf" -}}
+{{- $monoForte := resources.Get "fonts/ibm-plex-mono-normal-600-latin.ttf" -}}
+{{- $metriche := hugo.Data.og.bodoni -}}
+
+{{- /* Va a capo per parole, scegliendo il corpo più grande che sta in tre righe. */ -}}
+{{- $testo := printf "«%s»" .Params.mito -}}
+{{- $corpo := 0 -}}
+{{- $righe := slice -}}
+{{- range $prova := slice 84 72 62 54 -}}
+  {{- $righe = slice -}}
+  {{- $riga := "" -}}
+  {{- range $parola := split $testo " " -}}
+    {{- $estesa := $parola -}}
+    {{- with $riga }}{{ $estesa = printf "%s %s" . $parola }}{{ end -}}
+    {{- if and $riga (gt (partial "og-larghezza.html" (dict "testo" $estesa "size" $prova)) $misura) -}}
+      {{- $righe = $righe | append $riga -}}
+      {{- $riga = $parola -}}
+    {{- else -}}
+      {{- $riga = $estesa -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $righe = $righe | append $riga -}}
+  {{- $corpo = $prova -}}
+  {{- if le (len $righe) 3 }}{{ break }}{{ end -}}
+{{- end -}}
+
+{{- $scala := div (float $corpo) $metriche.upm -}}
+{{- $interlinea := int (math.Round (mul $corpo 1.12)) -}}
+{{- $spessore := int (math.Max 4 (math.Round (mul $corpo 0.055))) -}}
+{{- $sporgenza := 10 -}}
+
+
+{{- /* Timbro del verdetto: preparato per primo, perché la sua altezza serve a centrare il blocco */ -}}
+{{- $timbro := false -}}
+{{- with .Params.verdetto -}}
+  {{- $colori := dict "falso" (slice "#b3221e" "og/rosso.png") "parzialmente vero" (slice "#2c4770" "og/blu.png") -}}
+  {{- $colore := index $colori . | default (slice "#1e2024" "og/inchiostro.png") -}}
+  {{- $etichetta := upper . -}}
+  {{- /* Disegnato al doppio della misura e poi ridotto, perché i bordi ruotati restino morbidi */ -}}
+  {{- $corpoTimbro := 52 -}}
+  {{- $bordo := 6 -}}
+  {{- $pX := 44 -}}
+  {{- $pY := 28 -}}
+  {{- $largo := add (int (math.Round (mul (len (split $etichetta "")) $corpoTimbro 0.6))) (mul 2 $pX) (mul 2 $bordo) -}}
+  {{- $alto := add (int (math.Round (mul $corpoTimbro 1.3))) (mul 2 $pY) (mul 2 $bordo) -}}
+  {{- $pixel := resources.Get (index $colore 1) -}}
+  {{- $timbro = (resources.Get "og/trasparente.png").Resize (printf "%dx%d" $largo $alto) -}}
+  {{- $timbro = $timbro.Filter
+        (images.Overlay ($pixel.Resize (printf "%dx%d" $largo $bordo)) 0 0)
+        (images.Overlay ($pixel.Resize (printf "%dx%d" $largo $bordo)) 0 (sub $alto $bordo))
+        (images.Overlay ($pixel.Resize (printf "%dx%d" $bordo $alto)) 0 0)
+        (images.Overlay ($pixel.Resize (printf "%dx%d" $bordo $alto)) (sub $largo $bordo) 0)
+        (images.Text $etichetta (dict "font" $monoForte "size" $corpoTimbro "color" (index $colore 0) "x" (add $bordo $pX) "y" (add $bordo $pY)))
+  -}}
+  {{- /* Inclinato in senso antiorario come .timbro nel CSS (2,5°): Hugo ruota solo di gradi interi */ -}}
+  {{- $timbro = $timbro.Process "r3 png" -}}
+  {{- $timbro = $timbro.Resize (printf "%dx" (div $timbro.Width 2)) -}}
+{{- end -}}
+
+{{- /* Mito e timbro centrati in verticale tra la categoria e il dominio */ -}}
+{{- $distanzaTimbro := 30 -}}
+{{- $altezzaBlocco := mul (len $righe) $interlinea -}}
+{{- with $timbro }}{{ $altezzaBlocco = add $altezzaBlocco $distanzaTimbro .Height }}{{ end -}}
+{{- $y := int (math.Max 120 (div (sub $A $altezzaBlocco) 2)) -}}
+
+{{- $filtri := slice -}}
+
+{{- /* Categoria */ -}}
+{{- with .Params.categoria -}}
+  {{- $filtri = $filtri | append (images.Text (upper .) (dict "font" $mono "size" 22 "color" "#5e6066" "x" $margine "y" 64)) -}}
+{{- end -}}
+
+{{- /* Mito, una riga alla volta, con il tratto rosso */ -}}
+{{- $rosso := resources.Get "og/rosso.png" -}}
+{{- range $righe -}}
+  {{- $filtri = $filtri | append (images.Text . (dict "font" $bodoni "size" $corpo "color" "#1e2024" "x" $margine "y" $y)) -}}
+  {{- $lunghezza := int (math.Round (add (partial "og-larghezza.html" (dict "testo" . "size" $corpo)) (mul 2 $sporgenza))) -}}
+  {{- $base := add $y (int (math.Round (mul $metriche.ascender $scala))) -}}
+  {{- $yTratto := sub $base (int (math.Round (add (mul $metriche.strikeoutPosition $scala) (div $spessore 2.0)))) -}}
+  {{- $tratto := $rosso.Resize (printf "%dx%d" $lunghezza $spessore) -}}
+  {{- $filtri = $filtri | append (images.Overlay $tratto (sub $margine $sporgenza) $yTratto) -}}
+  {{- $y = add $y $interlinea -}}
+{{- end -}}
+
+{{- with $timbro -}}
+  {{- $filtri = $filtri | append (images.Overlay . $margine (add $y $distanzaTimbro)) -}}
+{{- end -}}
+
+{{- /* Dominio, in basso a destra */ -}}
+{{- $dominio := strings.TrimSuffix "/" (strings.TrimPrefix "https://" site.BaseURL) -}}
+{{- $largoDominio := int (math.Round (mul (len $dominio) 20 0.6)) -}}
+{{- $filtri = $filtri | append (images.Text $dominio (dict "font" $mono "size" 20 "color" "#5e6066" "x" (sub $L $margine $largoDominio) "y" (sub $A 72))) -}}
+
+{{- $immagine := (resources.Get "og/carta.png").Resize (printf "%dx%d" $L $A) -}}
+{{- $immagine = $immagine.Filter $filtri -}}
+{{- $immagine = $immagine.Process "jpg q88" -}}
+{{- return resources.Copy (path.Join (strings.TrimPrefix "/" .RelPermalink) "condivisione.jpg") $immagine -}}

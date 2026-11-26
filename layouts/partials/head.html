@@ -12,9 +12,14 @@
   <meta property="og:type" content="{{ if eq .Section "bufale" }}{{ if .IsPage }}article{{ else }}website{{ end }}{{ else }}website{{ end }}">
   <meta property="og:locale" content="it_IT">
   <meta property="og:site_name" content="{{ .Site.Title }}">
-  <meta property="og:image" content="{{ "og-image.jpg" | absURL }}">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  {{- $og := dict "Permalink" ("og-image.jpg" | absURL) "Width" 1200 "Height" 630 }}
+  {{- if and .IsPage (eq .Section "bufale") .Params.mito }}{{ $og = partialCached "og-immagine.html" . .RelPermalink }}{{ end }}
+  <meta property="og:image" content="{{ $og.Permalink }}">
+  <meta property="og:image:width" content="{{ $og.Width }}">
+  <meta property="og:image:height" content="{{ $og.Height }}">
+  {{- with .Params.mito }}
+  <meta property="og:image:alt" content="«{{ . }}» — {{ $.Params.verdetto }}">
+  {{- end }}
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="{{ "favicon.ico" | relURL }}">
   <link rel="icon" type="image/png" sizes="512x512" href="{{ "favicon-512.png" | relURL }}">
