@@ -1,0 +1,32 @@
+{{- if and .Params.mito .Params.verdetto -}}
+	{{- $voti := dict "falso" 1 "propaganda" 2 "omissione" 2 "parzialmente vero" 3 -}}
+	{{- $voto := index $voti (lower .Params.verdetto) -}}
+	{{- if $voto -}}
+		{{- $schema := dict
+			"@context" "https://schema.org"
+			"@type" "ClaimReview"
+			"url" .Permalink
+			"claimReviewed" .Params.mito
+			"datePublished" (.Date.Format "2006-01-02")
+			"itemReviewed" (dict
+				"@type" "Claim"
+				"name" .Params.mito
+			)
+			"author" (dict
+				"@type" "Organization"
+				"name" .Site.Title
+				"url" .Site.BaseURL
+			)
+			"reviewRating" (dict
+				"@type" "Rating"
+				"ratingValue" $voto
+				"bestRating" 5
+				"worstRating" 1
+				"alternateName" (strings.FirstUpper .Params.verdetto)
+			)
+		-}}
+		<script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
+	{{- else -}}
+		{{- warnf "ClaimReview saltato: verdetto %q non mappato (%s)" .Params.verdetto .File.Path -}}
+	{{- end -}}
+{{- end -}}
